@@ -1,1 +1,1 @@
-"""Ambientes e tarefas simuladas (etapas futuras)."""
+"""Simulated environments and tasks (planned stages)."""

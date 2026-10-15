@@ -1,5 +1,5 @@
-# Prévia: aprendizado por reforço
+# Preview: reinforcement learning
 
-Um agente observa o estado do ambiente, escolhe uma ação e recebe uma recompensa após a transição. O objetivo é maximizar recompensa acumulada, não apenas acertar uma resposta isolada.
+An agent observes the environment state, chooses an action, and receives a reward after the environment transitions. The goal is to maximize cumulative reward, not merely to provide one correct answer.
 
-Conceitos: estado/observação, ação, recompensa, política, episódio, exploração e aproveitamento (exploration/exploitation). Primeiro criaremos um ambiente pequeno e um agente aleatório de referência; depois Q-learning e, por último, PPO. PPO requer mais ferramentas e experimentação, por isso não será o primeiro passo.
+Key concepts include state/observation, action, reward, policy, episode, exploration, and exploitation. We will first create a small environment and a random baseline agent, then implement Q-learning, and finally PPO. PPO requires more tools and experimentation, so it will not be the first step.

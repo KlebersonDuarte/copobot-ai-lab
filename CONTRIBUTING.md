@@ -1,38 +1,38 @@
-# Como contribuir e estudar
+# Contributing and learning
 
-## Fluxo de branches
+## Branch workflow
 
-- `main`: versão validada e utilizável.
-- `develop`: integração das próximas etapas.
-- `feat/<nome>`: uma funcionalidade por branch.
-- `fix/<nome>`: correções isoladas.
-- `docs/<nome>`: documentação sem mudança de comportamento.
+- `main`: validated, usable version.
+- `develop`: integration branch for upcoming stages.
+- `feat/<name>`: one feature per branch.
+- `fix/<name>`: isolated bug fixes.
+- `docs/<name>`: documentation-only changes.
 
-Fluxo recomendado: atualizar `develop` → criar branch → implementar → testar → revisar diff → merge em `develop` → validar → merge em `main`.
+Recommended workflow: update `develop` → create a branch → implement → test → review the diff → merge into `develop` → validate → merge into `main`.
 
 ## Conventional Commits
 
-Formato: `tipo(escopo opcional): descrição curta`
+Format: `type(optional-scope): short description`
 
-- `feat:` nova funcionalidade
-- `fix:` correção
-- `test:` testes
-- `docs:` documentação
-- `refactor:` reorganização sem mudar comportamento
-- `build:` dependências ou empacotamento
-- `ci:` automação de integração contínua
-- `chore:` manutenção
+- `feat:` new feature
+- `fix:` bug fix
+- `test:` tests
+- `docs:` documentation
+- `refactor:` code restructuring without behavior changes
+- `build:` dependencies or packaging
+- `ci:` continuous integration automation
+- `chore:` maintenance
 
-Exemplos: `feat(neuron): implement sigmoid activation`, `test(neuron): cover invalid inputs`. Prefira commits pequenos que expliquem uma decisão.
+Examples: `feat(neuron): implement sigmoid activation`, `test(neuron): cover invalid inputs`. Prefer small commits that explain one decision.
 
-## Checklist antes do merge
+## Pre-merge checklist
 
-1. Os testes passam (`python -m unittest discover -s tests -v` ou `pytest`).
-2. O exemplo pode ser executado.
-3. A documentação explica o porquê e como verificar.
-4. Não há segredos, tokens, dados pessoais ou arquivos gerados no diff.
-5. A mensagem do commit segue Conventional Commits.
+1. Tests pass (`python -m unittest discover -s tests -v` or `pytest`).
+2. The example runs successfully.
+3. Documentation explains why the change exists and how to verify it.
+4. The diff contains no secrets, tokens, personal data, or generated files.
+5. The commit message follows Conventional Commits.
 
-## Princípio didático
+## Learning principle
 
-Tente implementar antes de olhar a solução completa. Registre a hipótese, rode o teste, observe o resultado e só então compare com o código.
+Try implementing the solution before looking at the complete reference. Write down your hypothesis, run the test, observe the result, and only then compare it with the code.

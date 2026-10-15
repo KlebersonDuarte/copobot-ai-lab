@@ -1,36 +1,36 @@
-# Fundamentos: o primeiro neurônio
+# Foundations: the first neuron
 
-## Modelo
+## Model
 
-Um neurônio artificial simples calcula uma soma ponderada das entradas, adiciona um viés e aplica uma função de ativação:
+A simple artificial neuron calculates a weighted sum of its inputs, adds a bias, and applies an activation function:
 
 `z = x1*w1 + x2*w2 + b`
 
 `prediction = sigmoid(z) = 1 / (1 + exp(-z))`
 
-- **Entrada (`x`)**: informação recebida.
-- **Peso (`w`)**: influência aprendida de cada entrada.
-- **Viés (`b`)**: desloca a soma e permite mover o limiar.
-- **Ativação**: converte a soma em uma saída não linear entre 0 e 1.
+- **Input (`x`):** information received by the neuron.
+- **Weight (`w`):** learned influence of each input.
+- **Bias (`b`):** shifts the sum and allows the decision threshold to move.
+- **Activation:** converts the sum into a nonlinear output between 0 and 1.
 
-## Como o treino funciona
+## How training works
 
-1. Inicializamos pesos e viés.
-2. Fazemos uma previsão para cada exemplo.
-3. Calculamos o erro entre previsão e resposta esperada.
-4. Calculamos gradientes da perda em relação aos parâmetros.
-5. Atualizamos os parâmetros na direção que reduz a perda.
-6. Repetimos e verificamos exemplos que o modelo não viu durante cada atualização.
+1. Initialize the weights and bias.
+2. Make a prediction for each example.
+3. Calculate the error between the prediction and the expected answer.
+4. Calculate loss gradients with respect to the parameters.
+5. Update the parameters in the direction that reduces the loss.
+6. Repeat and evaluate examples that were not used in each update.
 
-Nesta etapa usamos entropia cruzada binária e gradiente descendente em lote. O código mantém as operações explícitas para estudo.
+This stage uses binary cross-entropy and batch gradient descent. The operations remain explicit for learning purposes.
 
-## Por que AND e não XOR?
+## Why AND instead of XOR?
 
-AND é linearmente separável, portanto um único neurônio consegue aprender uma fronteira de decisão adequada. XOR não é linearmente separável; precisamos de uma camada oculta ou de outra representação. Isso será demonstrado na etapa de redes multicamada.
+AND is linearly separable, so a single neuron can learn a suitable decision boundary. XOR is not linearly separable; it requires a hidden layer or another representation. This will be demonstrated in the multilayer-network stage.
 
-## Experimentos
+## Experiments
 
-- Mude a taxa de aprendizado de `0.8` para `0.1` e `1.5`. Compare a rapidez e estabilidade.
-- Altere o número de épocas e observe a perda.
-- Inverta a ordem dos exemplos e compare os resultados.
-- Tente adaptar a função de treino para XOR; anote a hipótese antes de executar.
+- Change the learning rate from `0.8` to `0.1` and `1.5`. Compare speed and stability.
+- Change the number of epochs and observe the loss.
+- Reverse the order of the examples and compare the results.
+- Try adapting the training function for XOR; write down your hypothesis before running it.

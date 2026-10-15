@@ -1,4 +1,4 @@
-"""Um neurônio sigmoide e um treinador mínimo, sem framework de IA."""
+"""A sigmoid neuron and a minimal trainer, without an AI framework."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from collections.abc import Sequence
 
 
 def sigmoid(value: float) -> float:
-    """Retorna a sigmoide de `value` com proteção contra overflow numérico."""
+    """Return the sigmoid of `value`, protected against numeric overflow."""
     if value >= 0:
         return 1.0 / (1.0 + math.exp(-value))
     exp_value = math.exp(value)
@@ -15,18 +15,18 @@ def sigmoid(value: float) -> float:
 
 
 class SigmoidNeuron:
-    """Neurônio binário: saída = sigmoid(soma(entrada * peso) + viés)."""
+    """Binary neuron: output = sigmoid(sum(input * weight) + bias)."""
 
     def __init__(self, weights: Sequence[float], bias: float = 0.0) -> None:
         if not weights:
-            raise ValueError("O neurônio precisa de pelo menos um peso.")
+            raise ValueError("The neuron must have at least one weight.")
         self.weights = [float(weight) for weight in weights]
         self.bias = float(bias)
 
     def predict(self, inputs: Sequence[float]) -> float:
-        """Calcula uma saída contínua entre 0 e 1."""
+        """Calculate a continuous output between 0 and 1."""
         if len(inputs) != len(self.weights):
-            raise ValueError("A quantidade de entradas deve ser igual à de pesos.")
+            raise ValueError("The number of inputs must match the number of weights.")
         weighted_sum = sum(float(x) * weight for x, weight in zip(inputs, self.weights))
         return sigmoid(weighted_sum + self.bias)
 
@@ -38,23 +38,23 @@ class SigmoidNeuron:
         learning_rate: float = 0.8,
         epochs: int = 5_000,
     ) -> list[float]:
-        """Treina por gradiente descendente em lote e retorna a perda por época.
+        """Train using batch gradient descent and return the loss for each epoch.
 
-        Para sigmoide + entropia cruzada binária, o gradiente em relação ao
-        logit é (prediction - target), simplificando a derivada.
+        For sigmoid + binary cross-entropy, the gradient with respect to the
+        logit is (prediction - target), which simplifies the derivative.
         """
         if not samples or len(samples) != len(targets):
-            raise ValueError("Forneça amostras e alvos não vazios com o mesmo tamanho.")
+            raise ValueError("Provide non-empty samples and targets of the same length.")
         if learning_rate <= 0:
-            raise ValueError("learning_rate precisa ser maior que zero.")
+            raise ValueError("learning_rate must be greater than zero.")
         if epochs < 1:
-            raise ValueError("epochs precisa ser pelo menos 1.")
+            raise ValueError("epochs must be at least 1.")
         for sample in samples:
             if len(sample) != len(self.weights):
-                raise ValueError("Cada amostra precisa ter uma entrada por peso.")
+                raise ValueError("Each sample must have one input per weight.")
         for target in targets:
             if not 0.0 <= target <= 1.0:
-                raise ValueError("Os alvos devem estar entre 0 e 1.")
+                raise ValueError("Targets must be between 0 and 1.")
 
         losses: list[float] = []
         sample_count = len(samples)

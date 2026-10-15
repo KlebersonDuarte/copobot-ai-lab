@@ -1,78 +1,85 @@
 # CopoBot AI Lab 🤖
 
-Laboratório didático para estudar como sistemas de IA aprendem, evoluem e controlam um robô simulado — começando pela matemática e construindo cada camada.
+An educational project for learning how AI systems learn, evolve, and control a simulated robot — starting with the mathematics and building each layer step by step.
 
-> **Estado atual:** Etapa 1 — neurônio artificial e treino de uma porta lógica AND. A simulação física, o aprendizado por reforço e o canal Python/C++ serão construídos em etapas posteriores.
+> **Current status:** Stage 1 — an artificial neuron trained on the AND logic gate. Physics simulation, reinforcement learning, and Python/C++ communication are planned for later stages.
 
-## O que você vai construir
+## What you will build
 
-1. **Fundamentos:** neurônio, função de ativação, pesos, viés e função de perda.
-2. **Redes neurais:** camadas, propagação direta, gradiente e retropropagação.
-3. **Evolução:** população, seleção, mutação e algoritmo genético.
-4. **Aprendizado por reforço:** ambiente, observações, ações, recompensa e política.
-5. **Agente PPO:** treinamento e avaliação em ambiente controlado.
-6. **Simulador C++:** física simplificada e troca de mensagens com Python.
-7. **CopoBot:** agente aprende, progressivamente, a aproximar-se de um copo, agarrá-lo e levantá-lo.
+1. **Foundations:** neurons, activation functions, weights, bias, and loss functions.
+2. **Neural networks:** layers, forward propagation, gradients, and backpropagation.
+3. **Evolution:** populations, selection, mutation, and genetic algorithms.
+4. **Reinforcement learning:** environments, observations, actions, rewards, and policies.
+5. **PPO agent:** training and evaluation in a controlled environment.
+6. **C++ simulator:** simplified physics and message exchange with Python.
+7. **CopoBot:** an agent that progressively learns to approach, grasp, and lift a cup.
 
-## Requisitos
+## Requirements
 
-- Python 3.11 ou superior
+- Python 3.11 or newer
 - Git
-- Terminal (PowerShell, Git Bash ou terminal do VS Code)
+- A terminal (PowerShell, Git Bash, or the VS Code terminal)
 
-A etapa inicial não exige NumPy, PyTorch, GPU ou conexão com a internet.
+The initial stage does not require NumPy, PyTorch, a GPU, or an internet connection after the package dependencies are available.
 
-## Começar no Windows
+## Quick start on Windows
+
+Run these commands from the repository root — the directory containing `pyproject.toml`:
 
 ```powershell
-# Clone o repositório depois de criá-lo no GitHub
-git clone <URL-DO-SEU-REPOSITORIO>
-cd copobot-ai-lab
-
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 python -m unittest discover -s tests -v
 python examples/neuron_and.py
 ```
 
-Se o PowerShell bloquear a ativação, use o terminal Git Bash ou execute diretamente `.venv\Scripts\python.exe`. Não é necessário alterar permanentemente a política de execução do Windows.
+You do **not** need to upgrade `pip` first. If installation fails, fix that error before running the example: the example imports `copobot` from the installed project package, so it will not run until the installation succeeds.
 
-## Executar a primeira experiência
+If PowerShell blocks environment activation, use the environment's Python executable directly:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+.venv\Scripts\python.exe examples/neuron_and.py
+```
+
+This avoids changing the Windows execution policy. If dependency installation is interrupted, run the install command again and wait for it to finish before running the tests or example.
+
+## Run the first experiment
 
 ```bash
 python examples/neuron_and.py
 ```
 
-O programa treina um neurônio para aproximar a tabela verdade de AND. Os valores previstos devem ficar próximos de `0, 0, 0, 1` para as entradas `(0,0)`, `(0,1)`, `(1,0)`, `(1,1)`. Como a saída da sigmoide é contínua, não espere necessariamente valores exatamente iguais a zero ou um.
+The program trains one neuron to approximate the AND truth table. Predictions should be close to `0, 0, 0, 1` for inputs `(0, 0)`, `(0, 1)`, `(1, 0)`, and `(1, 1)`. Since the sigmoid output is continuous, predictions are not expected to be exactly zero or one.
 
-## Estrutura
+## Repository structure
 
 ```text
-docs/                  explicações e trilha de estudo
-examples/              programas executáveis
-src/copobot/           código do pacote
-  neural_networks/     neurônios e redes
-  evolution/           algoritmos evolutivos
-  reinforcement_learning/ ambientes e agentes
-  environments/        tarefas simuladas
-  robotics/            controle e integração do robô
-simulator/cpp/         futuro simulador C++
-tests/                 testes automatizados
-experiments/            configurações e resultados reproduzíveis
-scripts/                ferramentas de apoio
-.github/workflows/      CI
+docs/                  Explanations and learning roadmap
+examples/              Runnable examples
+src/copobot/           Installable Python package
+  neural_networks/     Neurons and neural networks
+  evolution/           Evolutionary algorithms
+  reinforcement_learning/  Environments and agents
+  environments/        Simulated tasks
+  robotics/            Robot control and integration
+simulator/cpp/         Planned C++ simulator
+tests/                 Automated tests
+experiments/           Reproducible experiment settings and results
+scripts/               Helper tools
+.github/workflows/     Continuous integration
 ```
 
-## Como estudar este projeto
+## How to study this project
 
-Para cada etapa: (1) leia o objetivo; (2) tente resolver o exercício; (3) execute o exemplo; (4) rode os testes; (5) explique com suas palavras por que funcionou; (6) só então avance. Consulte [`docs/roadmap.md`](docs/roadmap.md) e [`docs/mental-map.md`](docs/mental-map.md).
+For each stage: (1) read the objective; (2) attempt the exercise; (3) run the example; (4) run the tests; (5) explain in your own words why it worked; and (6) only then move on. See [`docs/roadmap.md`](docs/roadmap.md) and [`docs/mental-map.md`](docs/mental-map.md).
 
-## Estado e limites
+## Status and limitations
 
-O CopoBot é um projeto educacional. No início, as experiências são determinísticas e pequenas para facilitar a depuração. Nenhum modelo será tratado como inteligente só porque produziu uma saída: mediremos desempenho em testes separados e compararemos com uma referência simples.
+CopoBot is an educational project. Early experiments are small and deterministic to make debugging easier. We will not treat a model as intelligent simply because it produces an output: performance will be measured on separate tests and compared against a simple baseline.
 
-## Licença
+## License
 
-Este projeto usa a licença MIT. Consulte [`LICENSE`](LICENSE).
+This project is licensed under the MIT License. See [`LICENSE`](LICENSE).

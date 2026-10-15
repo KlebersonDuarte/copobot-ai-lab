@@ -1,3 +1,3 @@
-# Simulador C++ (etapa futura)
+# C++ simulator (planned stage)
 
-Este diretório será usado na etapa de simulação. A primeira versão será um modelo físico 2D simplificado, testável e sem dependência de hardware real. Não há ainda código C++ nesta etapa para não introduzir uma camada não validada antes de termos um agente e um ambiente bem definidos.
+This directory will be used for the simulation stage. The first version will be a simplified, testable 2D physics model with no dependency on real hardware. There is no C++ code in this stage, to avoid adding an unvalidated layer before the agent and environment are well defined.
