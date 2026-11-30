@@ -1,1 +1,1 @@
-"""Aprendizado por reforço (etapas futuras)."""
+"""Reinforcement learning (planned stages)."""

@@ -1,3 +1,3 @@
-# Experimentos
+# Experiments
 
-Registre aqui configurações, hipóteses e resultados em arquivos Markdown/CSV versionáveis. Dados gerados grandes devem ficar fora do Git (consulte `.gitignore`). Em experiências estocásticas, registre a semente aleatória, as métricas, a versão do código e o baseline.
+Record configurations, hypotheses, and results in versionable Markdown or CSV files. Large generated datasets should remain outside Git (see `.gitignore`). For stochastic experiments, record the random seed, metrics, code version, and baseline.

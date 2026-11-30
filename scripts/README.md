@@ -1,3 +1,3 @@
-# Scripts auxiliares
+# Helper scripts
 
-Scripts de execução, avaliação e preparação de experimentos serão adicionados conforme houver tarefas repetitivas. Prefira scripts pequenos, com parâmetros explícitos e sem credenciais embutidas.
+Scripts for running, evaluating, and preparing experiments will be added as repetitive tasks emerge. Keep scripts small, use explicit parameters, and never embed credentials.
