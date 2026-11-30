@@ -1,1 +1,1 @@
-"""Algoritmos evolutivos (etapas futuras)."""
+"""Evolutionary algorithms (planned stages)."""

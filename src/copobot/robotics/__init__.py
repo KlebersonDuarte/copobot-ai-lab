@@ -1,1 +1,1 @@
-"""Controle e integração robótica (etapas futuras)."""
+"""Robotics control and integration (planned stages)."""

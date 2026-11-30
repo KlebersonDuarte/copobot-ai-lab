@@ -1,44 +1,50 @@
-# Roadmap de aprendizagem
+# Learning roadmap
 
-## Etapa 1 — Neurônio artificial (branch `feat/neuron-from-scratch`)
+## Stage 1 — Artificial neuron (`feat/neuron-from-scratch`)
 
-**Objetivo:** entender como entradas, pesos, viés e ativação geram uma previsão.
+**Goal:** understand how inputs, weights, bias, and activation produce a prediction.
 
-- [x] Implementar sigmoide e neurônio sem framework de IA.
-- [x] Treinar o neurônio para a tabela verdade AND com descida do gradiente.
-- [x] Testar matemática, validação e convergência.
-- [ ] Exercício: altere a taxa de aprendizado e compare a convergência.
-- [ ] Desafio: tente treinar XOR e observe por que um único neurônio não resolve o problema.
+- [x] Implement sigmoid and a neuron without an AI framework.
+- [x] Train the neuron on the AND truth table using gradient descent.
+- [x] Test the math, validation, and convergence.
+- [ ] Exercise: change the learning rate and compare convergence.
+- [ ] Challenge: try training XOR and observe why one neuron cannot solve it.
 
-**Concluído quando:** testes passam e você consegue explicar `z = Σ(xᵢwᵢ) + b` e `ŷ = sigmoid(z)`.
+**Complete when:** tests pass and you can explain `z = Σ(xᵢwᵢ) + b` and `ŷ = sigmoid(z)`.
 
-## Etapa 2 — Rede neural multicamada (`feat/neural-network`)
+## Stage 2 — Multilayer neural network (`feat/multilayer-backpropagation`)
 
-Adicionar camadas, cálculo de perda e backpropagation. Treinar XOR e comparar com o neurônio simples.
+- [x] Implement configurable sigmoid hidden layers and one binary output.
+- [x] Implement forward propagation, binary cross-entropy, backpropagation, and full-batch gradient descent.
+- [x] Train on XOR with a reproducible example.
+- [x] Add tests for XOR convergence, reproducible initialization, architecture, and invalid data.
+- [ ] Exercise: change the hidden-layer architecture, learning rate, and seed; record the final loss and predictions.
 
-## Etapa 3 — Algoritmos genéticos (`feat/genetic-algorithm`)
+**Complete when:** tests pass and you can explain the output delta, hidden-layer delta, and gradient-descent update.
 
-Criar população, avaliação de aptidão, seleção, cruzamento e mutação. Comparar várias sementes e medir a melhor aptidão por geração.
+## Stage 3 — Genetic algorithms (`feat/genetic-algorithm`)
 
-## Etapa 4 — Ambiente e Q-learning (`feat/rl-environment`)
+Create a population, fitness evaluation, selection, crossover, and mutation. Compare multiple random seeds and measure the best fitness per generation.
 
-Construir ambiente pequeno com estados, ações, recompensa, transições e término de episódio. Implementar baseline aleatório antes do agente.
+## Stage 4 — Environment and Q-learning (`feat/rl-environment`)
 
-## Etapa 5 — PPO (`feat/ppo-agent`)
+Build a small environment with states, actions, rewards, transitions, and episode termination. Implement a random baseline before the learning agent.
 
-Introduzir PyTorch e PPO somente depois de compreender a interação agente/ambiente e a função de recompensa. Medir sucesso em episódios não usados no treino.
+## Stage 5 — PPO (`feat/ppo-agent`)
 
-## Etapa 6 — Simulador C++ e protocolo (`feat/cpp-simulator`)
+Introduce PyTorch and PPO only after understanding agent/environment interaction and reward design. Measure success on episodes not used during training.
 
-Implementar simulação física simplificada e mensagens versionadas entre Python e C++ (primeiro JSON em processo; depois UDP local). Tratar timeouts, mensagens malformadas e encerramento.
+## Stage 6 — C++ simulator and protocol (`feat/cpp-simulator`)
 
-## Etapa 7 — CopoBot (`feat/copobot-grasping`)
+Implement simplified physics and versioned messages between Python and C++ (first JSON in-process, then local UDP). Handle timeouts, malformed messages, and shutdown.
 
-Aumentar a tarefa em estágios: localizar o copo → aproximar → alinhar → agarrar → levantar. Definir métricas e limites de segurança; não saltar diretamente para a tarefa completa.
+## Stage 7 — CopoBot (`feat/copobot-grasping`)
 
-## Critério de qualidade para todas as etapas
+Break the task into stages: locate the cup → approach → align → grasp → lift. Define metrics and safety limits; do not jump directly to the full task.
 
-- Testes automatizados e exemplo executável.
-- Baseline para comparação.
-- Configuração e sementes registradas quando houver aleatoriedade.
-- Documentação do que funcionou, do que falhou e dos próximos experimentos.
+## Quality criteria for every stage
+
+- Automated tests and a runnable example.
+- A baseline for comparison.
+- Configuration and random seeds recorded when randomness is involved.
+- Documentation of what worked, what failed, and what to try next.

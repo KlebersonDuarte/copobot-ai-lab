@@ -20,5 +20,7 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Run tests
         run: python -m unittest discover -s tests -v
-      - name: Run first experiment
+      - name: Run AND experiment
         run: python examples/neuron_and.py
+      - name: Run XOR experiment
+        run: python examples/neuron_xor.py

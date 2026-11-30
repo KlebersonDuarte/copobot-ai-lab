@@ -1,5 +1,5 @@
-# Prévia: algoritmos genéticos
+# Preview: genetic algorithms
 
-Um algoritmo genético mantém uma população de candidatos e melhora a população usando uma função de aptidão. O ciclo típico é: avaliar → selecionar → cruzar → mutar → formar nova geração.
+A genetic algorithm maintains a population of candidates and improves it using a fitness function. A typical cycle is: evaluate → select → crossover → mutate → create the next generation.
 
-A mutação ajuda a explorar novas soluções; a seleção favorece candidatos com melhor aptidão, mas seleção forte demais pode reduzir diversidade. Algoritmos genéticos não são sinônimo de redes neurais: podem otimizar parâmetros ou políticas, mas são um método de busca distinto. A implementação virá na etapa 3.
+Mutation helps explore new solutions. Selection favors candidates with higher fitness, but overly strong selection can reduce diversity. Genetic algorithms are not the same as neural networks: they can optimize parameters or policies, but they are a distinct search method. The implementation is planned for Stage 3.

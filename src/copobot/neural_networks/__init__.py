@@ -1,1 +1,1 @@
-"""Implementações didáticas de redes neurais."""
+"""Educational neural network implementations."""
