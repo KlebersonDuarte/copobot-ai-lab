@@ -2,12 +2,12 @@
 
 An educational project for learning how AI systems learn, evolve, and control a simulated robot — starting with the mathematics and building each layer step by step.
 
-> **Current status:** Stage 1 — an artificial neuron trained on the AND logic gate. Physics simulation, reinforcement learning, and Python/C++ communication are planned for later stages.
+> **Current status:** Stage 2 — a multilayer perceptron trained with backpropagation to learn XOR, alongside the Stage 1 single-neuron AND example. Evolution, reinforcement learning, and the C++ simulator remain future stages.
 
 ## What you will build
 
 1. **Foundations:** neurons, activation functions, weights, bias, and loss functions.
-2. **Neural networks:** layers, forward propagation, gradients, and backpropagation.
+2. **Neural networks:** implemented multilayer perceptron, forward propagation, gradients, backpropagation, and an XOR experiment.
 3. **Evolution:** populations, selection, mutation, and genetic algorithms.
 4. **Reinforcement learning:** environments, observations, actions, rewards, and policies.
 5. **PPO agent:** training and evaluation in a controlled environment.
@@ -32,6 +32,7 @@ py -m venv .venv
 python -m pip install -e ".[dev]"
 python -m unittest discover -s tests -v
 python examples/neuron_and.py
+python examples/neuron_xor.py
 ```
 
 You do **not** need to upgrade `pip` first. If installation fails, fix that error before running the example: the example imports `copobot` from the installed project package, so it will not run until the installation succeeds.
@@ -42,17 +43,19 @@ If PowerShell blocks environment activation, use the environment's Python execut
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
 .venv\Scripts\python.exe -m unittest discover -s tests -v
 .venv\Scripts\python.exe examples/neuron_and.py
+.venv\Scripts\python.exe examples/neuron_xor.py
 ```
 
 This avoids changing the Windows execution policy. If dependency installation is interrupted, run the install command again and wait for it to finish before running the tests or example.
 
-## Run the first experiment
+## Run the experiments
 
 ```bash
 python examples/neuron_and.py
+python examples/neuron_xor.py
 ```
 
-The program trains one neuron to approximate the AND truth table. Predictions should be close to `0, 0, 0, 1` for inputs `(0, 0)`, `(0, 1)`, `(1, 0)`, and `(1, 1)`. Since the sigmoid output is continuous, predictions are not expected to be exactly zero or one.
+The `neuron_and.py` program trains one neuron to approximate the AND truth table. The `neuron_xor.py` program trains a multilayer network using backpropagation to learn XOR, which a single neuron cannot represent. Both examples use sigmoid outputs, so predictions are continuous values close to (rather than exactly) zero or one.
 
 ## Repository structure
 
@@ -74,7 +77,7 @@ scripts/               Helper tools
 
 ## How to study this project
 
-For each stage: (1) read the objective; (2) attempt the exercise; (3) run the example; (4) run the tests; (5) explain in your own words why it worked; and (6) only then move on. See [`docs/roadmap.md`](docs/roadmap.md) and [`docs/mental-map.md`](docs/mental-map.md).
+For each stage: (1) read the objective; (2) attempt the exercise; (3) run the example; (4) run the tests; (5) explain in your own words why it worked; and (6) only then move on. See [`docs/roadmap.md`](docs/roadmap.md), [`docs/mental-map.md`](docs/mental-map.md), [`docs/neural-networks.md`](docs/neural-networks.md), and the [backpropagation walkthrough](docs/backpropagation-walkthrough.md).
 
 ## Status and limitations
 

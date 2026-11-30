@@ -12,9 +12,15 @@
 
 **Complete when:** tests pass and you can explain `z = Σ(xᵢwᵢ) + b` and `ŷ = sigmoid(z)`.
 
-## Stage 2 — Multilayer neural network (`feat/neural-network`)
+## Stage 2 — Multilayer neural network (`feat/multilayer-backpropagation`)
 
-Add layers, loss calculation, and backpropagation. Train on XOR and compare the result with the single neuron.
+- [x] Implement configurable sigmoid hidden layers and one binary output.
+- [x] Implement forward propagation, binary cross-entropy, backpropagation, and full-batch gradient descent.
+- [x] Train on XOR with a reproducible example.
+- [x] Add tests for XOR convergence, reproducible initialization, architecture, and invalid data.
+- [ ] Exercise: change the hidden-layer architecture, learning rate, and seed; record the final loss and predictions.
+
+**Complete when:** tests pass and you can explain the output delta, hidden-layer delta, and gradient-descent update.
 
 ## Stage 3 — Genetic algorithms (`feat/genetic-algorithm`)
 
