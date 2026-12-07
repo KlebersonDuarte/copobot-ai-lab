@@ -58,9 +58,7 @@ class MultilayerPerceptronTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             network.train_binary_cross_entropy([(0.0, 1.0)], [2.0])
         with self.assertRaises(ValueError):
-            network.train_binary_cross_entropy(
-                [(0.0, 1.0)], [1.0], learning_rate=float("inf")
-            )
+            network.train_binary_cross_entropy([(0.0, 1.0)], [1.0], learning_rate=float("inf"))
         with self.assertRaises(ValueError):
             network.train_binary_cross_entropy([(0.0, 1.0)], [1.0], epochs=0)
 

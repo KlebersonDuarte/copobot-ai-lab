@@ -66,7 +66,9 @@ class SigmoidNeuron:
             for inputs, target in zip(samples, targets):
                 prediction = self.predict(inputs)
                 clipped = min(max(prediction, epsilon), 1.0 - epsilon)
-                total_loss += -(target * math.log(clipped) + (1.0 - target) * math.log(1.0 - clipped))
+                total_loss += -(
+                    target * math.log(clipped) + (1.0 - target) * math.log(1.0 - clipped)
+                )
                 error = prediction - target
                 for index, value in enumerate(inputs):
                     weight_gradients[index] += error * value
