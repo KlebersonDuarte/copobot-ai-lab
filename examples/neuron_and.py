@@ -1,13 +1,13 @@
 """Train a simple neuron to learn the AND logic operation."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 # Allow this example to run directly from a source checkout, even before installation.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from copobot.neural_networks.neuron import SigmoidNeuron  # noqa: E402
+from copobot.neural_networks.neuron import SigmoidNeuron
 
 
 def main() -> None:
