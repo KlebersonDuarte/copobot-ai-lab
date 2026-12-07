@@ -46,10 +46,7 @@ class MultilayerPerceptron:
         for fan_in, fan_out in zip(self.layer_sizes, self.layer_sizes[1:]):
             limit = math.sqrt(6.0 / (fan_in + fan_out))
             self.weights.append(
-                [
-                    [rng.uniform(-limit, limit) for _ in range(fan_in)]
-                    for _ in range(fan_out)
-                ]
+                [[rng.uniform(-limit, limit) for _ in range(fan_in)] for _ in range(fan_out)]
             )
             self.biases.append([0.0] * fan_out)
 
@@ -62,7 +59,9 @@ class MultilayerPerceptron:
         for layer_weights, layer_biases in zip(self.weights, self.biases):
             previous = activations[-1]
             current = [
-                sigmoid(sum(weight * value for weight, value in zip(neuron_weights, previous)) + bias)
+                sigmoid(
+                    sum(weight * value for weight, value in zip(neuron_weights, previous)) + bias
+                )
                 for neuron_weights, bias in zip(layer_weights, layer_biases)
             ]
             activations.append(current)
@@ -115,8 +114,7 @@ class MultilayerPerceptron:
 
         for _ in range(epochs):
             weight_gradients = [
-                [[0.0 for _ in neuron] for neuron in layer]
-                for layer in self.weights
+                [[0.0 for _ in neuron] for neuron in layer] for layer in self.weights
             ]
             bias_gradients = [[0.0 for _ in layer] for layer in self.biases]
             total_loss = 0.0
@@ -138,8 +136,10 @@ class MultilayerPerceptron:
                     next_deltas = deltas[layer_index + 1]
                     layer_activations = activations[layer_index + 1]
                     deltas[layer_index] = [
-                        sum(next_weights[next_neuron][neuron_index] * next_deltas[next_neuron]
-                            for next_neuron in range(len(next_deltas)))
+                        sum(
+                            next_weights[next_neuron][neuron_index] * next_deltas[next_neuron]
+                            for next_neuron in range(len(next_deltas))
+                        )
                         * activation
                         * (1.0 - activation)
                         for neuron_index, activation in enumerate(layer_activations)

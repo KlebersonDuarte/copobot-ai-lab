@@ -1,4 +1,3 @@
-import math
 import unittest
 
 from copobot.neural_networks.neuron import SigmoidNeuron, sigmoid
